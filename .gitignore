@@ -1,7 +1,9 @@
 node_modules/
 .next/
 out/
-.env*.local
+.env
+.env.*.local
+!.env.example
 .DS_Store
 *.log
 
@@ -30,3 +32,4 @@ test-capture/
 
 zip_project.py
 *.zip
+
