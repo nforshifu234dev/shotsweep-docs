@@ -6,6 +6,7 @@ import { Reveal } from '../components/Reveal.jsx'
 import { JsonLdScript } from '../components/JsonLdScript.jsx'
 import { LiveDemo } from './components/LiveDemo.jsx'
 import { buildOrganizationLd, buildSoftwareApplicationLd } from '../../lib/json-ld.js'
+import { useLatestVersion } from '../../lib/useLatestVersion.js'
 
 const FEATURES = [
   {
@@ -123,6 +124,9 @@ const ECOSYSTEM = [
 ]
 
 export default function LandingPage() {
+
+  const { version } = useLatestVersion();
+
   return (
     <>
       <JsonLdScript data={buildSoftwareApplicationLd()} />
@@ -135,7 +139,7 @@ export default function LandingPage() {
         <div className="land-wrap land-hero-content">
           <span className="land-badge">
             <span className="land-badge-dot" />
-            v0.1.0 · Visual regression testing from the command line
+            v{version} · Visual regression testing from the command line
           </span>
 
           <h1>
