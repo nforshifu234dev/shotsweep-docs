@@ -24,7 +24,7 @@ export function SiteFooterMarketing() {
             A developer-first CLI for automated website screenshots, authenticated pages,
             sectioned captures, and visual diffing between runs.
           </p>
-          <div className="land-footer-version-badge">
+          <div className="land-footer-version-badge" aria-live="polite">
             <span className="land-footer-version-dot" />
             {published ? `v${version} — Latest` : `v${version}`}
           </div>
@@ -74,13 +74,13 @@ export function SiteFooterMarketing() {
         {columns.map(col => (
           <div key={col.title} className={col.accent ? 'land-footer-accent' : undefined}>
             <h4>{col.title}</h4>
-            <div className="land-footer-links">
+            <nav className="land-footer-links" aria-label={col.title}>
               {col.links.map(link => (
                 <a key={link.label} href={link.href}>
                   {link.label}
                 </a>
               ))}
-            </div>
+            </nav>
           </div>
         ))}
       </div>

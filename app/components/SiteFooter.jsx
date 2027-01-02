@@ -23,7 +23,7 @@ export function SiteFooter() {
             sectioned captures, and visual diffing between runs. Built and maintained under the
             NFORSHIFU234 ecosystem.
           </p>
-          <div className="footer-version-badge">
+          <div className="footer-version-badge" aria-live="polite">
             <span className="footer-version-dot" />
             {published ? `v${version} — Latest` : `v${version}`}
           </div>
