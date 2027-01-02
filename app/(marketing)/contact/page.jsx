@@ -18,9 +18,9 @@ const LINKS = [
   },
   {
     title: 'Bugs & feature requests',
-    body: 'Once the repo is public, GitHub issues will be the fastest path for these.',
-    href: 'https://github.com/nforshifu234dev/shotsweep',
-    label: 'github.com/nforshifu234dev/shotsweep'
+    body: 'GitHub issues are the fastest path for these.',
+    href: 'https://github.com/nforshifu234dev/shotsweep/issues',
+    label: 'github.com/nforshifu234dev/shotsweep/issues'
   }
 ]
 

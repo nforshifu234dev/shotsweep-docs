@@ -45,6 +45,16 @@ const FEATURES = [
     body: 'Capture entire pages or split long pages into viewport-height sections for easier review.'
   },
   {
+    icon: '🎞️',
+    title: 'Scroll capture',
+    body: 'Capture scroll-driven animation frame by frame, each taken only once the page has stopped moving.'
+  },
+  {
+    icon: '✅',
+    title: 'Baselines you approve',
+    body: 'Review a diff, then promote the new run to be the baseline with one command. Every approval is logged.'
+  },
+  {
     icon: '🖥️',
     title: 'Multiple viewports',
     body: 'Capture desktop, tablet, mobile, or custom viewport sizes in the same run.'
@@ -118,7 +128,7 @@ const ECOSYSTEM = [
   {
     label: 'PRODUCT',
     name: 'WishIT',
-    desc: 'Preserving wishes and memories digitally.',
+    desc: 'Create, share and preserve meaningful moments.',
     href: 'https://wish-it.app'
   }
 ]
