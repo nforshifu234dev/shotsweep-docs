@@ -14,8 +14,19 @@ export function EcosystemMenu() {
       if (ref.current && !ref.current.contains(e.target)) setOpen(false)
     }
 
+    function handleKey(e) {
+      if (e.key === 'Escape') {
+        setOpen(false)
+        ref.current?.querySelector('button')?.focus()
+      }
+    }
+
     document.addEventListener('mousedown', handleClick)
-    return () => document.removeEventListener('mousedown', handleClick)
+    document.addEventListener('keydown', handleKey)
+    return () => {
+      document.removeEventListener('mousedown', handleClick)
+      document.removeEventListener('keydown', handleKey)
+    }
   }, [open])
 
   return (
@@ -25,17 +36,25 @@ export function EcosystemMenu() {
         className="land-nav-ecosystem-btn"
         onClick={() => setOpen(o => !o)}
         aria-expanded={open}
+        aria-haspopup="true"
       >
-        Ecosystem <span className={open ? 'is-open' : undefined}>▾</span>
+        Ecosystem <span className={open ? 'is-open' : undefined} aria-hidden="true">▾</span>
       </button>
 
       {open && (
         <div className="land-nav-ecosystem-panel">
-          {ecosystemLinks.map(l => (
-            <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-              {l.label}
-            </a>
-          ))}
+          {ecosystemLinks.map(l =>
+            l.current ? (
+              <a key={l.label} href={l.href} aria-current="true" onClick={() => setOpen(false)}>
+                {l.label} (you are here)
+              </a>
+            ) : (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                {l.label}
+                <span className="sr-only"> (opens in a new tab)</span>
+              </a>
+            )
+          )}
         </div>
       )}
     </div>

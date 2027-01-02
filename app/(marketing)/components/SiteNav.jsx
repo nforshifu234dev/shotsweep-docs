@@ -5,7 +5,7 @@ import Image from 'next/image'
 import { usePathname } from 'next/navigation'
 import { ThemeToggle } from './ThemeToggle.jsx'
 import { EcosystemMenu } from '../../components/EcosystemMenu.jsx'
-import { socialIcons } from '../../../lib/footer-links.js'
+import { ecosystemLinks, socialIcons } from '../../../lib/footer-links.js'
 
 const LINKS = [
   { href: '/about', label: 'About' },
@@ -26,7 +26,7 @@ export function SiteNav() {
   const pathname = usePathname()
 
   return (
-    <nav className="land-nav">
+    <nav className="land-nav" aria-label="Main">
       <div className="land-nav-inner">
         <a href="/" className="land-brand">
           <Image src="/shotsweep-mark.svg" alt="" width={28} height={28} priority />
@@ -72,6 +72,7 @@ export function SiteNav() {
           className="land-nav-toggle"
           aria-label="Toggle menu"
           aria-expanded={open}
+          aria-controls="land-nav-mobile-panel"
           onClick={() => setOpen(o => !o)}
         >
           <span />
@@ -81,7 +82,7 @@ export function SiteNav() {
       </div>
 
       {open && (
-        <div className="land-nav-mobile-panel">
+        <div className="land-nav-mobile-panel" id="land-nav-mobile-panel">
           {LINKS.map(l => {
             const active = isLinkActive(pathname, l)
             return (
@@ -106,15 +107,17 @@ export function SiteNav() {
           >
             GitHub
           </a>
-          <a href="https://form-validation.nforshifu234dev.com" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            form-validation
-          </a>
-          <a href="https://tour-guide.nforshifu234dev.com" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            tour-guide
-          </a>
-          <a href="https://nforshifu234dev.com" target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
-            nforshifu234dev.com
-          </a>
+          {ecosystemLinks.map(l =>
+            l.current ? (
+              <a key={l.label} href={l.href} aria-current="true" onClick={() => setOpen(false)}>
+                {l.label} (you are here)
+              </a>
+            ) : (
+              <a key={l.label} href={l.href} target="_blank" rel="noopener noreferrer" onClick={() => setOpen(false)}>
+                {l.label}
+              </a>
+            )
+          )}
 
           <a href="/docs/quick-start" className="land-nav-cta" onClick={() => setOpen(false)}>
             Get started

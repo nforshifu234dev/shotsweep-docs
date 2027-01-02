@@ -14,6 +14,10 @@ export const metadata = {
     'Screenshot any site — single URL, array, CSV, or a whole sitemap — full page or sectioned, with real auth support and visual diffing between runs.',
   keywords: ['screenshot', 'cli', 'playwright', 'visual regression', 'screenshot diff', 'nextra'],
   icons: { icon: '/favicon.svg' },
+  twitter: {
+    card: 'summary_large_image',
+    images: ['https://shotsweep.nforshifu234dev.com/shotsweep-poster.png']
+  },
   openGraph: {
     siteName: 'ShotSweep',
     type: 'website',
@@ -35,9 +39,14 @@ export default function MarketingLayout({ children }) {
             defaultTheme="system", storageKey="theme") — sharing the storage
             key is what keeps marketing pages and /docs in sync. */}
         <ThemeProvider attribute="class" defaultTheme="system" enableSystem storageKey="theme">
+          <a href="#main-content" className="skip-link">
+            Skip to content
+          </a>
           <LaunchBanner />
           <SiteNav />
-          {children}
+          <main id="main-content" tabIndex={-1}>
+            {children}
+          </main>
           <SiteFooterMarketing />
         </ThemeProvider>
       </body>

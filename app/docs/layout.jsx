@@ -30,8 +30,9 @@ export const metadata = {
 }
 
 const banner = (
-  <Banner storageKey="launch-announcement">
-    🎉 ShotSweep is live! Launched on NFSFU234 Open Source Day.
+  <Banner storageKey="launch-announcement-1.4">
+    🎆 ShotSweep 1.4 is out, the Happy New Year release! Scroll capture, baselines and a stricter diff.{' '}
+    <a href="/docs/upgrading">See what&apos;s new →</a>
   </Banner>
 )
 
